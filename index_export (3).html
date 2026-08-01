@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es" style="--c-primario: #123524; --c-secundario: #1F5C42; --c-acento: #C9A227; --c-oscuro: #0B0F0D; --c-claro: #F4F1E8;"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTRAX · Tu cuerpo, tu poder, tu decisión</title>
+
+<!-- ======================================================
+     BLOQUE DE DATOS: aquí vive toda la información editable.
+     Si no hay nada guardado en el navegador (localStorage),
+     se usan estos datos por defecto.
+====================================================== -->
+<script id="datos" type="application/json">{"negocio":{"nombre":"NUTRAX","eslogan":"Tu cuerpo, tu poder, tu decisión","descripcion":"En NUTRAX creemos que cuidar tu salud es una decisión de poder. Elaboramos y seleccionamos suplementos naturales en cápsula, jarabe, gomas y mezclas para preparar, pensados para acompañar tu bienestar día a día.","rubro":"Suplementos naturales","emoji":"🌿","ciudad":"Santa Marta","whatsapp":"573043408618","instagram":"","correo":"nutraxcolombia@gmail.com","colores":{"primario":"#123524","secundario":"#1F5C42","acento":"#C9A227","oscuro":"#0B0F0D","claro":"#F4F1E8"}},"productos":[{"id":"p1","nombre":"CLOROFILA","precio":"35000","descripcion":"Dos  cucharadas diarias","imagen":"🌿","categoria":"jarabe"},{"id":"p2","nombre":"vitamina E","precio":"70000","descripcion":"Poderoso  antioxidante \nsalud cardiovascular\nFortalece el sistema inmune","imagen":"🍯","categoria":"capsulas"},{"id":"p3","nombre":"Gomas Energía Nutrax","precio":"50000","descripcion":"Gomas masticables con extractos naturales para un impulso de energía natural.","imagen":"🍬","categoria":"Gomas"}]}</script>
+
+<style>
+  :root{
+    --c-primario: #123524;
+    --c-secundario: #1F5C42;
+    --c-acento: #C9A227;
+    --c-oscuro: #0B0F0D;
+    --c-claro: #F4F1E8;
+    --radio: 18px;
+    --sombra: 0 10px 30px rgba(0,0,0,0.25);
+    --fuente-titulo: Georgia, 'Times New Roman', serif;
+    --fuente-texto: 'Segoe UI', Tahoma, Verdana, sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    font-family: var(--fuente-texto);
+    background: var(--c-oscuro);
+    color: var(--c-claro);
+    line-height: 1.6;
+  }
+
+  /* ===== Elemento firma: la "cápsula" divisoria ===== */
+  .capsula-divisor{
+    width: 64px;
+    height: 22px;
+    margin: 0 auto;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--c-acento) 50%, var(--c-secundario) 50%);
+    box-shadow: var(--sombra);
+  }
+
+  /* ===== Encabezado ===== */
+  header.hero{
+    padding: 56px 20px 40px;
+    text-align:center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,162,39,0.12), transparent 60%),
+      linear-gradient(180deg, var(--c-primario), var(--c-oscuro));
+    border-bottom: 1px solid rgba(201,162,39,0.25);
+  }
+  .logo-emoji{
+    font-size: 54px;
+    display:block;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+  }
+  h1.nombre-negocio{
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2rem, 8vw, 3rem);
+    letter-spacing: 1px;
+    margin: 4px 0 8px;
+    color: var(--c-claro);
+  }
+  p.eslogan{
+    color: var(--c-acento);
+    font-style: italic;
+    font-size: 1.05rem;
+    margin: 0 0 18px;
+  }
+  p.ciudad-rubro{
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(244,241,232,0.6);
+    margin-top: 10px;
+  }
+
+  /* ===== Sección sobre el negocio ===== */
+  section.sobre{
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 24px;
+    text-align:center;
+  }
+  section.sobre h2{
+    font-family: var(--fuente-titulo);
+    color: var(--c-acento);
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+  }
+  section.sobre p{
+    color: rgba(244,241,232,0.88);
+    font-size: 1.02rem;
+  }
+
+  /* ===== Catálogo ===== */
+  section.catalogo{
+    max-width: 1100px;
+    margin: 30px auto 60px;
+    padding: 0 20px;
+  }
+  section.catalogo h2{
+    font-family: var(--fuente-titulo);
+    text-align:center;
+    color: var(--c-claro);
+    font-size: 1.7rem;
+    margin-bottom: 30px;
+  }
+  .grid-productos{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  @media(min-width: 640px){
+    .grid-productos{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media(min-width: 960px){
+    .grid-productos{ grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .tarjeta{
+    background: linear-gradient(180deg, rgba(31,92,66,0.35), rgba(11,15,13,0.6));
+    border: 1px solid rgba(201,162,39,0.25);
+    border-radius: var(--radio);
+    padding: 24px;
+    text-align:center;
+    box-shadow: var(--sombra);
+    transition: transform .25s ease, border-color .25s ease;
+    position: relative;
+  }
+  .tarjeta:hover{
+    transform: translateY(-4px);
+    border-color: var(--c-acento);
+  }
+  .tarjeta .categoria{
+    position:absolute;
+    top: 14px; right: 14px;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--c-acento);
+    background: rgba(201,162,39,0.12);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tarjeta .imagen{
+    font-size: 46px;
+    margin-bottom: 10px;
+    display:block;
+  }
+  .tarjeta .imagen img{
+    max-width: 100%;
+    max-height: 120px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .tarjeta h3{
+    font-family: var(--fuente-titulo);
+    font-size: 1.15rem;
+    margin: 6px 0 4px;
+    color: var(--c-claro);
+  }
+  .tarjeta .precio{
+    font-weight:bold;
+    color: var(--c-acento);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .tarjeta .descripcion{
+    font-size: 0.92rem;
+    color: rgba(244,241,232,0.8);
+    margin-bottom: 16px;
+    min-height: 40px;
+  }
+
+  .btn{
+    display:inline-block;
+    border:none;
+    cursor:pointer;
+    font-family: var(--fuente-texto);
+    font-weight:600;
+    font-size: 0.95rem;
+    padding: 12px 20px;
+    border-radius: 999px;
+    text-decoration:none;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .btn:active{ transform: scale(0.97); }
+
+  .btn-whatsapp{
+    background: #25D366;
+    color: #06210f;
+    width: 100%;
+  }
+  .btn-whatsapp:hover{ filter: brightness(1.08); }
+
+  .btn-acento{
+    background: var(--c-acento);
+    color: var(--c-oscuro);
+  }
+  .btn-secundario{
+    background: transparent;
+    border: 1px solid var(--c-acento);
+    color: var(--c-acento);
+  }
+  .btn-peligro{
+    background: #7a2323;
+    color: #fff;
+  }
+  .btn-chico{
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  /* ===== Contacto ===== */
+  section.contacto{
+    text-align:center;
+    padding: 50px 20px 70px;
+    background: linear-gradient(180deg, transparent, rgba(31,92,66,0.25));
+  }
+  section.contacto h2{
+    font-family: var(--fuente-titulo);
+    color: var(--c-claro);
+    margin-bottom: 22px;
+  }
+  .contacto-botones{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 14px;
+    justify-content:center;
+  }
+
+  footer{
+    text-align:center;
+    padding: 22px;
+    font-size: 0.8rem;
+    color: rgba(244,241,232,0.45);
+    border-top: 1px solid rgba(201,162,39,0.15);
+  }
+
+  /* ===== Botón flotante editar ===== */
+  #btn-editar-flotante{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+    background: var(--c-acento);
+    color: var(--c-oscuro);
+    border:none;
+    border-radius: 999px;
+    padding: 14px 18px;
+    font-weight:bold;
+    font-size: 0.95rem;
+    box-shadow: var(--sombra);
+    cursor:pointer;
+  }
+
+  /* ===== Panel de edición ===== */
+  #panel-edicion{
+    display:none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    overflow-y:auto;
+    padding: 20px;
+  }
+  #panel-edicion.abierto{ display:block; }
+
+  .panel-caja{
+    max-width: 720px;
+    margin: 0 auto;
+    background: #14201a;
+    border: 1px solid rgba(201,162,39,0.35);
+    border-radius: var(--radio);
+    padding: 26px;
+    box-shadow: var(--sombra);
+  }
+  .panel-caja h2{
+    font-family: var(--fuente-titulo);
+    color: var(--c-acento);
+    margin-top:0;
+  }
+  .panel-caja h3{
+    color: var(--c-claro);
+    margin-top: 30px;
+    border-top: 1px dashed rgba(201,162,39,0.3);
+    padding-top: 20px;
+  }
+  .campo{
+    margin-bottom: 14px;
+  }
+  .campo label{
+    display:block;
+    font-size: 0.85rem;
+    color: rgba(244,241,232,0.75);
+    margin-bottom: 5px;
+  }
+  .campo input, .campo textarea, .campo select{
+    width:100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(201,162,39,0.35);
+    background: #0f1712;
+    color: var(--c-claro);
+    font-family: var(--fuente-texto);
+    font-size: 0.95rem;
+  }
+  .campo textarea{ resize: vertical; min-height: 70px; }
+  .fila-2{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .fila-colores{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+  .fila-colores input[type="color"]{
+    height: 42px;
+    padding: 4px;
+  }
+
+  .lista-productos-admin .item-admin{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .item-admin .icono{ font-size: 26px; }
+  .item-admin .info{ flex:1; }
+  .item-admin .info strong{ display:block; color: var(--c-claro); }
+  .item-admin .info span{ font-size: 0.82rem; color: rgba(244,241,232,0.6); }
+  .item-admin .acciones{ display:flex; gap:6px; flex-wrap:wrap; }
+
+  .barra-acciones-panel{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 10px;
+    margin-top: 26px;
+    border-top: 1px dashed rgba(201,162,39,0.3);
+    padding-top: 20px;
+  }
+
+  .instructivo{
+    background: rgba(201,162,39,0.08);
+    border: 1px solid rgba(201,162,39,0.3);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 26px;
+    font-size: 0.9rem;
+  }
+  .instructivo h4{
+    margin-top:0;
+    color: var(--c-acento);
+  }
+  .instructivo ol{ padding-left: 20px; margin: 10px 0; }
+  .instructivo li{ margin-bottom: 6px; }
+  .instructivo .nota{
+    margin-top: 10px;
+    font-style: italic;
+    color: rgba(244,241,232,0.7);
+  }
+
+  .cerrar-panel{
+    position: sticky;
+    top: 0;
+    text-align:right;
+    margin-bottom: 10px;
+  }
+
+  .mensaje-flotante{
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--c-secundario);
+    color: var(--c-claro);
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    z-index: 1200;
+    font-size: 0.9rem;
+    display:none;
+  }
+  .mensaje-flotante.error{ background:#7a2323; }
+
+  input[type="file"]{ color: var(--c-claro); font-size: 0.85rem; }
+
+  @media(max-width:480px){
+    .fila-2, .fila-colores{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     MENSAJE FLOTANTE (avisos de guardado / validación)
+============================================================ -->
+
+
+<!-- ============================================================
+     VISTA PÚBLICA
+============================================================ -->
+<header class="hero">
+  <span class="logo-emoji" id="v-emoji">🌿</span>
+  <h1 class="nombre-negocio" id="v-nombre">NUTRAX</h1>
+  <p class="eslogan" id="v-eslogan">Tu cuerpo, tu poder, tu decisión</p>
+  <div class="capsula-divisor"></div>
+  <p class="ciudad-rubro"><span id="v-rubro">Suplementos naturales</span> · <span id="v-ciudad">Santa Marta</span></p>
+</header>
+
+<section class="sobre">
+  <h2>Sobre nosotros</h2>
+  <p id="v-descripcion">En NUTRAX creemos que cuidar tu salud es una decisión de poder. Elaboramos y seleccionamos suplementos naturales en cápsula, jarabe, gomas y mezclas para preparar, pensados para acompañar tu bienestar día a día.</p>
+</section>
+
+<section class="catalogo">
+  <h2>Nuestros productos</h2>
+  <div class="grid-productos" id="v-grid-productos"><div class="tarjeta">
+      <span class="categoria">jarabe</span>
+      <span class="imagen">🌿</span>
+      <h3>CLOROFILA</h3>
+      <div class="precio">$35.000</div>
+      <div class="descripcion">Dos  cucharadas diarias</div>
+      <a class="btn btn-whatsapp" href="https://wa.me/573043408618?text=%C2%A1Hola!%20Quiero%20pedir%3A%20CLOROFILA" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div><div class="tarjeta">
+      <span class="categoria">capsulas</span>
+      <span class="imagen">🍯</span>
+      <h3>vitamina E</h3>
+      <div class="precio">$70.000</div>
+      <div class="descripcion">Poderoso  antioxidante 
+salud cardiovascular
+Fortalece el sistema inmune</div>
+      <a class="btn btn-whatsapp" href="https://wa.me/573043408618?text=%C2%A1Hola!%20Quiero%20pedir%3A%20vitamina%20E" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div><div class="tarjeta">
+      <span class="categoria">Gomas</span>
+      <span class="imagen">🍬</span>
+      <h3>Gomas Energía Nutrax</h3>
+      <div class="precio">$50.000</div>
+      <div class="descripcion">Gomas masticables con extractos naturales para un impulso de energía natural.</div>
+      <a class="btn btn-whatsapp" href="https://wa.me/573043408618?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Gomas%20Energ%C3%ADa%20Nutrax" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div></div>
+</section>
+
+<section class="contacto">
+  <h2>Contáctanos</h2>
+  <div class="contacto-botones" id="v-contacto-botones"><a class="btn btn-whatsapp" style="width:auto;" href="https://wa.me/573043408618" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn btn-secundario" href="mailto:nutraxcolombia@gmail.com">✉️ Correo</a></div>
+</section>
+
+<footer>
+  <span id="v-footer-nombre">NUTRAX</span> · hecho con cuidado 🌿
+</footer>
+
+<!-- ============================================================
+     BOTÓN FLOTANTE DE EDICIÓN (solo editor privado)
+============================================================ -->
+
+
+<!-- ============================================================
+     PANEL DE EDICIÓN (solo editor privado)
+============================================================ -->
+
+
+<!-- ============================================================
+     VENTANA MODAL: agregar / editar producto (solo editor privado)
+============================================================ -->
+
+
+
+
+
+</body></html>
